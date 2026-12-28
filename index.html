@@ -633,7 +633,7 @@ footer a{color:var(--verde-medio)}
 
 <footer>
   <div class="marca">Jornada Bíblica 2027</div>
-  <p>Dúvidas? Fale com a gente: <a href="mailto:CONTATO_EMAIL">CONTATO_EMAIL</a></p>
+  <p id="contato">Dúvidas? Fale com a gente: <a href="mailto:CONTATO_EMAIL">CONTATO_EMAIL</a></p>
   <p style="font-size:12.5px;">Produto digital em PDF. Pagamento processado pela Cakto.<br>Este site não é afiliado ao Facebook nem à Meta.</p>
 </footer>
 
@@ -668,6 +668,10 @@ footer a{color:var(--verde-medio)}
     });
     document.getElementById('depoimentos').hidden = false;
   }
+
+  // Esconde a linha de contato enquanto o e-mail não for preenchido.
+  var contato = document.getElementById('contato');
+  if (contato && contato.textContent.indexOf('CONTATO_EMAIL') > -1) contato.hidden = true;
 
   // Contagem real até 1º de janeiro de 2027 (depois disso, mostra que dá para começar em qualquer dia).
   (function () {
