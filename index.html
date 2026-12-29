@@ -702,7 +702,8 @@ footer a{color:var(--verde-medio)}
     document.querySelectorAll('.seletor button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.ed === ed)); });
   }
   document.querySelectorAll('.seletor button').forEach(function (b) { b.addEventListener('click', function () { edicao(b.dataset.ed); }); });
-  edicao('evangelico');
+  // Link do anúncio com ?edicao=catolica abre a página já na Edição Católica.
+  edicao(/[?&]edicao=catolic/i.test(location.search) ? 'catolico' : 'evangelico');
 
   // Animação suave ao rolar.
   var els = document.querySelectorAll('.rev');
